@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sudoku Photo Solver</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://docs.opencv.org/4.x/opencv.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header><div class="eyebrow">IMAGE-BASED SUDOKU</div><h1>Sudoku solver</h1><p>Upload a picture. The app finds the grid, reads the clues and solves the puzzle.</p></header>
+    <section class="panel upload-panel">
+      <div class="actions">
+        <label class="button primary" for="fileInput">Choose photo</label>
+        <button id="cameraBtn" class="button secondary">Use camera</button>
+        <input id="fileInput" type="file" accept="image/*" hidden>
+      </div>
+      <video id="video" playsinline hidden></video>
+      <div id="cameraActions" class="actions" hidden><button id="captureBtn" class="button primary">Capture photo</button><button id="stopCameraBtn" class="button secondary">Cancel camera</button></div>
+      <div id="previewWrap" hidden><img id="preview" alt="Uploaded Sudoku"><p class="muted">Image preview</p></div>
+      <div class="progress-track"><div id="progressBar"></div></div>
+      <p id="status" role="status" aria-live="polite">Waiting for an image. For best results, use a clear, straight-on photo with the entire grid visible.</p>
+      <button id="readBtn" class="button primary wide" disabled>Recognise and solve</button>
+    </section>
+    <section class="results" id="results" hidden>
+      <div class="section-heading"><div><div class="eyebrow">RESULT</div><h2>Recognised puzzle</h2></div><span id="resultBadge" class="badge">Ready</span></div>
+      <p id="resultMessage" class="muted"></p>
+      <div class="boards">
+        <div><h3>Extracted clues</h3><div id="inputBoard" class="sudoku-board" aria-label="Extracted Sudoku"></div></div>
+        <div><h3>Solution</h3><div id="solutionBoard" class="sudoku-board solved" aria-label="Solved Sudoku"></div></div>
+      </div>
+      <div class="actions result-actions">
+        <button id="downloadBtn" class="button primary">Download solved image</button>
+        <button id="copyDigitsBtn" class="button secondary">Copy 81 digits</button>
+        <button id="copyJsonBtn" class="button secondary">Copy JSON</button>
+        <button id="retryBtn" class="button secondary">Try another photo</button>
+      </div>
+      <p id="copyOutput" class="muted" aria-live="polite"></p>
+      <details><summary>Recognition details</summary><p id="detailsText"></p></details>
+    </section>
+    <footer>Runs in your browser. OCR libraries are loaded from public CDNs; your image is processed locally in this page.</footer>
+  </main>
+  <canvas id="workCanvas" hidden></canvas>
+</body></html>
